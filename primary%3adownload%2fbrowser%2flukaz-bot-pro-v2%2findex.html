@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUKAZ BOT PRO v2</title>
+<link rel="stylesheet" href="style.css">
+<style>
+    body.black{
+background:black;
+font-family:Arial;
+color:white;
+text-align:center;
+}
+
+.container{
+margin-top:60px;
+}
+
+.logo{
+width:120px;
+height:120px;
+border-radius:50%;
+border:3px solid white;
+}
+
+select{
+display:block;
+margin:10px auto;
+padding:10px;
+width:220px;
+font-size:16px;
+}
+
+button{
+padding:12px;
+width:220px;
+background:#444;
+border:none;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#666;
+}
+
+#signal{
+font-size:40px;
+margin-top:20px;
+font-weight:bold;
+}
+
+.buy{
+color:lime;
+}
+
+.sell{
+color:red;
+}
+
+#timer{
+margin-top:10px;
+color:#aaa;
+}
+</style>
+</head>
+
+<body class="black">
+
+<div class="container">
+
+<h1>LUKAZ BOT PRO v2</h1>
+
+<img src="profile.png" class="logo">
+
+<select id="broker">
+
+<option>Pocket Option</option>
+<option>Quotex</option>
+<option>Binomo</option>
+<option>Olymp</option>
+<option>IQ Option</option>
+<option>Expert Option</option>
+
+</select>
+
+<select id="pair">
+
+<option>EUR/USD (OTC)</option>
+<option>USD/BRL (OTC)</option>
+<option>USD/JPY (OTC)</option>
+<option>AUD/JPY (OTC)</option>
+<option>CAD/CHF (OTC)</option>
+
+</select>
+
+<select id="time">
+
+<option>10s</option>
+<option>15s</option>
+<option>30s</option>
+<option selected>1m</option>
+<option>2m</option>
+<option>5m</option>
+
+</select>
+
+<button onclick="getSignal()">GET SIGNAL</button>
+
+<div id="timer"></div>
+<div id="signal"></div>
+
+</div>
+
+<script src="signals.js">
+    function getSignal(){
+
+let signalBox = document.getElementById("signal");
+
+let candles = generateCandles();
+
+let trend = analyzeCandles(candles);
+
+if(trend === "UP"){
+
+signalBox.innerHTML = "BUY";
+signalBox.className = "buy";
+
+}else{
+
+signalBox.innerHTML = "SELL";
+signalBox.className = "sell";
+
+}
+
+startTimer(60);
+
+}
+
+function generateCandles(){
+
+let candles=[];
+
+for(let i=0;i<10;i++){
+
+candles.push(Math.random());
+
+}
+
+return candles;
+
+}
+
+function analyzeCandles(candles){
+
+let sum=0;
+
+candles.forEach(c=>sum+=c);
+
+if(sum/candles.length >0.5){
+return "UP";
+}else{
+return "DOWN";
+}
+
+}
+
+function startTimer(sec){
+
+let timer=document.getElementById("timer");
+
+let interval=setInterval(()=>{
+
+sec--;
+
+timer.innerHTML="NEXT SIGNAL IN "+sec+"s";
+
+if(sec<=0){
+clearInterval(interval);
+timer.innerHTML="";
+}
+
+},1000);
+
+}
+
+<_terminal
+>
+    vercel deploy=
+import type { AppProps } from 'next/app';
+import { Analytics } from '@vercel/analytics/next';
+ 
+function MyApp({ Component, pageProps }: AppProps) {
+  return (
+    <>
+      <Component {...pageProps} />
+      <Analytics />
+    </>
+  );
+}
+ 
+
+</_terminal>
+export default MyApp;
+</script>
+
+
+</body>
+</html>
